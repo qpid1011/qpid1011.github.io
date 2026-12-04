@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="light-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open AI &amp; Cloud FinOps Benchmarks — GPU Rental Rates, LLM API Costs &amp; Cloud Egress Fees</title>
+  <meta name="description" content="Open-data cloud infrastructure TCO benchmarks updated every 6 hours: GPURentalRates.com (19 GPU clouds), LLMCostComparison.com (25 LLM APIs), and CloudEgressFees.com (18 S3/CDN providers)." />
+  <link rel="canonical" href="https://qpid1011.github.io/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "Open AI & Cloud FinOps Price Benchmarks (@qpid1011)",
+  "url": "https://qpid1011.github.io/",
+  "description": "Autonomous 6-hour open-data cloud infrastructure pricing benchmarks across GPU compute, LLM token APIs, and S3 object storage egress.",
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "GPURentalRates.com",
+      "description": "Live hourly on-demand GPU cloud pricing ($/GPU-hr), regional stock availability, SXM5/NVLink vs. PCIe interconnect normalization, and 8x cluster TCO calculator across B300, B200, H200, H100, A100, L40S, and RTX 5090/4090.",
+      "url": "https://gpurentalrates.com/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sameAs": [
+        "https://huggingface.co/datasets/qpid1011/cloud-gpu-rental-rates",
+        "https://github.com/qpid1011/gpurentalrates"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "LLMCostComparison.com",
+      "description": "Normalized $/1M input, $/1M output, and 3:1 RAG/agent blended token benchmark across frontier model labs and open-weight inference clouds (DeepInfra, Groq, Cerebras, Together AI, Fireworks AI, Baseten, SambaNova), updated every 6 hours.",
+      "url": "https://llmcostcomparison.com/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sameAs": [
+        "https://huggingface.co/datasets/qpid1011/llm-api-cost-comparison",
+        "https://github.com/qpid1011/llmcostcomparison"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "CloudEgressFees.com",
+      "description": "Side-by-side S3 object storage ($/GB-mo) and outbound internet bandwidth egress ($/GB) calculator modeling Backblaze B2 3x free caps, Wasabi 90-day retention rules, Cloudflare R2 zero-egress math, and official AWS S3 Price List baselines.",
+      "url": "https://cloudegressfees.com/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sameAs": [
+        "https://huggingface.co/datasets/qpid1011/cloud-storage-egress-fees",
+        "https://github.com/qpid1011/cloudegressfees"
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-sub: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --link: #38bdf8;
+      --btn-bg: #0284c7;
+      --btn-text: #ffffff;
+    }
+    html.light-theme, body.light-theme {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-sub: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --border: #cbd5e1;
+      --link: #0369a1;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand-title { margin: 0; font-size: 1.65rem; font-weight: 800; color: var(--text); }
+    .brand-sub { margin: 6px 0 0; color: var(--text-muted); font-size: 0.98rem; }
+    .theme-btn {
+      cursor: pointer;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .bench-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .new-badge {
+      display: inline-block;
+      background: #d9f99d;
+      color: #1a2e05;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    html.light-theme span[id$="-new-badge"] {
+      background: #d9f99d;
+      color: #1a2e05;
+    }
+    .meta-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    html:not(.light-theme) .meta-badge {
+      background: #0c4a6e;
+      color: #e0f2fe;
+    }
+    html.light-theme span[id$="-meta-badge"] {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .timestamp { font-size: 0.82rem; color: var(--text-muted); font-family: ui-monospace, monospace; }
+    h2 { margin: 6px 0 10px; font-size: 1.4rem; }
+    h2 a { color: var(--link); text-decoration: none; }
+    h2 a:hover { text-decoration: underline; }
+    .card-desc { margin: 0 0 16px; color: var(--text-muted); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .primary-link {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .secondary-link {
+      background: var(--surface-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+    .subpage-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .subpage-box h3 { margin: 0 0 10px; font-size: 0.92rem; color: var(--text); }
+    .subpage-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 6px 14px;
+    }
+    .subpage-grid a { color: var(--link); font-size: 0.88rem; text-decoration: none; font-weight: 600; }
+    .subpage-grid a:hover { text-decoration: underline; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.86rem; color: var(--text-muted); }
+  </style>
+</head>
+<body class="light-theme">
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <h1 class="brand-title">Open AI &amp; Cloud FinOps Benchmarks</h1>
+        <p class="brand-sub">Zero-cookie, open-data infrastructure price trackers &amp; longitudinal datasets (CC-BY-4.0)</p>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 다크 테마로 전환</button>
+    </header>
+    <main>
+      
+      <article class="bench-card" id="card-gpu">
+        <div class="card-top">
+          <div>
+            <span class="new-badge" id="gpu-new-badge">NEW · 6H LIVE</span>
+            <span class="meta-badge" id="gpu-meta-badge">19 Clouds · 181 GPU Offers</span>
+          </div>
+          <span class="timestamp">Synced: 2026-12-03 07:15 UTC</span>
+        </div>
+        <h2><a href="https://gpurentalrates.com/">GPURentalRates.com</a></h2>
+        <p class="card-desc">Live hourly on-demand GPU cloud pricing ($/GPU-hr), regional stock availability, SXM5/NVLink vs. PCIe interconnect normalization, and 8x cluster TCO calculator across B300, B200, H200, H100, A100, L40S, and RTX 5090/4090.</p>
+        <div class="action-row">
+          <a class="primary-link" href="https://gpurentalrates.com/">Open Live Calculator &rarr;</a>
+          <a class="secondary-link" href="https://huggingface.co/datasets/qpid1011/cloud-gpu-rental-rates">Hugging Face Dataset (CSV/JSONL)</a>
+          <a class="secondary-link" href="https://github.com/qpid1011/gpurentalrates">GitHub Pipeline</a>
+        </div>
+        <div class="subpage-box">
+          <h3>Dedicated Architecture &amp; Vendor Benchmarks (10 Live Pages)</h3>
+          <ul class="subpage-grid">
+            <li><a href="https://gpurentalrates.com/">gpurentalrates.com — Main Interactive Calculator</a></li><li><a href="https://gpurentalrates.com/h100-rental-rates/">H100 Rental Rates</a></li><li><a href="https://gpurentalrates.com/h200-rental-rates/">H200 Rental Rates</a></li><li><a href="https://gpurentalrates.com/b200-rental-rates/">B200 Rental Rates</a></li><li><a href="https://gpurentalrates.com/a100-rental-rates/">A100 Rental Rates</a></li><li><a href="https://gpurentalrates.com/rtx-5090-rental-rates/">Rtx 5090 Rental Rates</a></li><li><a href="https://gpurentalrates.com/b300-rental-rates/">B300 Rental Rates</a></li><li><a href="https://gpurentalrates.com/l40s-rental-rates/">L40S Rental Rates</a></li><li><a href="https://gpurentalrates.com/a6000-rental-rates/">A6000 Rental Rates</a></li><li><a href="https://gpurentalrates.com/rtx-4090-rental-rates/">Rtx 4090 Rental Rates</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="bench-card" id="card-llm">
+        <div class="card-top">
+          <div>
+            <span class="new-badge" id="llm-new-badge">NEW · 6H LIVE</span>
+            <span class="meta-badge" id="llm-meta-badge">25 APIs · 228 Curated Models</span>
+          </div>
+          <span class="timestamp">Synced: 2026-12-03 07:55 UTC</span>
+        </div>
+        <h2><a href="https://llmcostcomparison.com/">LLMCostComparison.com</a></h2>
+        <p class="card-desc">Normalized $/1M input, $/1M output, and 3:1 RAG/agent blended token benchmark across frontier model labs and open-weight inference clouds (DeepInfra, Groq, Cerebras, Together AI, Fireworks AI, Baseten, SambaNova), updated every 6 hours.</p>
+        <div class="action-row">
+          <a class="primary-link" href="https://llmcostcomparison.com/">Open Live Calculator &rarr;</a>
+          <a class="secondary-link" href="https://huggingface.co/datasets/qpid1011/llm-api-cost-comparison">Hugging Face Dataset (CSV/JSONL)</a>
+          <a class="secondary-link" href="https://github.com/qpid1011/llmcostcomparison">GitHub Pipeline</a>
+        </div>
+        <div class="subpage-box">
+          <h3>Dedicated Architecture &amp; Vendor Benchmarks (10 Live Pages)</h3>
+          <ul class="subpage-grid">
+            <li><a href="https://llmcostcomparison.com/">llmcostcomparison.com — Main Interactive Calculator</a></li><li><a href="https://llmcostcomparison.com/llama-api-pricing/">Llama Api Pricing</a></li><li><a href="https://llmcostcomparison.com/deepseek-api-pricing/">Deepseek Api Pricing</a></li><li><a href="https://llmcostcomparison.com/openai-vs-anthropic-pricing/">Openai Vs Anthropic Pricing</a></li><li><a href="https://llmcostcomparison.com/qwen-api-pricing/">Qwen Api Pricing</a></li><li><a href="https://llmcostcomparison.com/cheapest-llm-api/">Cheapest Llm Api</a></li><li><a href="https://llmcostcomparison.com/gemini-vs-gpt-pricing/">Gemini Vs Gpt Pricing</a></li><li><a href="https://llmcostcomparison.com/mistral-api-pricing/">Mistral Api Pricing</a></li><li><a href="https://llmcostcomparison.com/claude-api-pricing/">Claude Api Pricing</a></li><li><a href="https://llmcostcomparison.com/inference-cloud-pricing/">Inference Cloud Pricing</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="bench-card" id="card-egress">
+        <div class="card-top">
+          <div>
+            <span class="new-badge" id="egress-new-badge">NEW · 6H LIVE</span>
+            <span class="meta-badge" id="egress-meta-badge">18 S3 &amp; CDN Clouds · Zero-Egress TCO</span>
+          </div>
+          <span class="timestamp">Synced: 2026-12-03 08:08 UTC</span>
+        </div>
+        <h2><a href="https://cloudegressfees.com/">CloudEgressFees.com</a></h2>
+        <p class="card-desc">Side-by-side S3 object storage ($/GB-mo) and outbound internet bandwidth egress ($/GB) calculator modeling Backblaze B2 3x free caps, Wasabi 90-day retention rules, Cloudflare R2 zero-egress math, and official AWS S3 Price List baselines.</p>
+        <div class="action-row">
+          <a class="primary-link" href="https://cloudegressfees.com/">Open Live Calculator &rarr;</a>
+          <a class="secondary-link" href="https://huggingface.co/datasets/qpid1011/cloud-storage-egress-fees">Hugging Face Dataset (CSV/JSONL)</a>
+          <a class="secondary-link" href="https://github.com/qpid1011/cloudegressfees">GitHub Pipeline</a>
+        </div>
+        <div class="subpage-box">
+          <h3>Dedicated Architecture &amp; Vendor Benchmarks (10 Live Pages)</h3>
+          <ul class="subpage-grid">
+            <li><a href="https://cloudegressfees.com/">cloudegressfees.com — Main Interactive Calculator</a></li><li><a href="https://cloudegressfees.com/zero-egress-cloud-storage/">Zero Egress Cloud Storage</a></li><li><a href="https://cloudegressfees.com/data-egress-costs/">Data Egress Costs</a></li><li><a href="https://cloudegressfees.com/cloudflare-r2-vs-aws-s3/">Cloudflare R2 Vs Aws S3</a></li><li><a href="https://cloudegressfees.com/wasabi-vs-backblaze-b2/">Wasabi Vs Backblaze B2</a></li><li><a href="https://cloudegressfees.com/eu-sovereign-s3-storage/">Eu Sovereign S3 Storage</a></li><li><a href="https://cloudegressfees.com/aws-vs-gcp-vs-azure-egress/">Aws Vs Gcp Vs Azure Egress</a></li><li><a href="https://cloudegressfees.com/cdn-bandwidth-pricing/">Cdn Bandwidth Pricing</a></li><li><a href="https://cloudegressfees.com/gcp-egress-vs-cloudflare-r2/">Gcp Egress Vs Cloudflare R2</a></li><li><a href="https://cloudegressfees.com/azure-blob-egress-calculator/">Azure Blob Egress Calculator</a></li>
+          </ul>
+        </div>
+      </article>
+    </main>
+    <footer>
+      Open Infrastructure FinOps Index · Updated every 6 hours via GitHub Actions &amp; Hugging Face Datasets · Portal generated 2026-12-04 03:02 UTC
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const KEY = "open_finops_hub_theme";
+      const btn = document.getElementById("theme-toggle");
+      function applyTheme(mode) {
+        const isLight = mode !== "dark";
+        document.documentElement.classList.toggle("light-theme", isLight);
+        document.body.classList.toggle("light-theme", isLight);
+        if (btn) {
+          btn.textContent = isLight ? "🌙 다크 테마로 전환" : "☀️ 밝은 테마로 전환";
+        }
+      }
+      const saved = localStorage.getItem(KEY) || "light";
+      applyTheme(saved);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          const next = document.documentElement.classList.contains("light-theme") ? "dark" : "light";
+          localStorage.setItem(KEY, next);
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
